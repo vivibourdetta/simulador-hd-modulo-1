@@ -606,25 +606,26 @@ function qStep(title,html,hint,show,on){return {h:()=>`<h3>${title}</h3>${html}<
 const has=(id,k)=>CH[id]&&CH[id].has(k);
 const CU={id:'cu',title:'Tu desafío',
  intro:`<p>Para el curso conviene trabajar con la cuenta institucional. En este navegador ya hay una cuenta abierta.</p><p>Logra esto, en el orden que quieras:</p>`,
- items:[['ver','Descubriste qué cuenta está activa'],['add','Agregaste la cuenta institucional sin cerrar la otra'],['cmp','Comparaste el Drive de cada cuenta'],['fin','Terminaste en el Drive institucional']],
+ items:[['ver','Descubriste qué cuenta está activa'],['add','Agregaste la cuenta institucional sin cerrar la otra'],['drv','Abriste Drive'],['cmp','Comparaste el Drive de cada cuenta'],['fin','Terminaste en el Drive institucional']],
  start:'Empieza mirando la pestaña: ¿hay alguna pista de qué cuenta está abierta?',
  react(ev){const dv=S.dv=S.dv||{};if(S.app==='drive')dv[B.act]=1;const out={done:[]};
   if(ev==='accMenu'){out.done.push('ver');out.msg=B.added?'Ahora ves las dos cuentas. La de arriba es la activa y las otras quedan abiertas debajo.':'Bien: la inicial y este menú te dicen qué cuenta está activa. Es la personal. ¿Cómo sumarías la institucional sin cerrar esta?'}
   if(ev==='signin')out.msg='Vas bien: así sumas una cuenta, la personal sigue abierta.';
   if(ev==='siPass')out.msg='En tu navegador, aquí va la contraseña. En el simulador no se escribe: sigue.';
   if(ev==='added'){out.done.push('add');out.msg='¡Muy bien! Hay dos cuentas abiertas. ¿Cuál quedó activa? Mira la inicial.';out.ok=1}
-  if(ev==='drive')out.msg=B.act==='per'?'Este es el Drive personal. ¿Es donde quieres guardar lo del curso?':'Este es el Drive institucional. ¿Qué archivos aparecerían si cambias de cuenta?';
+  if(ev==='drive'){out.done.push('drv')}if(ev==='drive')out.msg=B.act==='per'?'Este es el Drive personal. ¿Es donde quieres guardar lo del curso?':'Este es el Drive institucional. ¿Qué archivos aparecerían si cambias de cuenta?';
   if(ev==='sw_per'||ev==='sw_ins')out.msg=S.app==='drive'?(ev==='sw_per'?'Mira los archivos: son otros. Cada cuenta tiene su propio Drive.':'Volviste a la institucional. Fíjate la inicial y los archivos.'):'Cambiaste de cuenta. Abre Drive para ver qué archivos tiene cada una.';
   if(dv.per&&dv.ins)out.done.push('cmp');if(has('cu','cmp')||out.done.includes('cmp')){if(S.app==='drive'&&B.act==='ins')out.done.push('fin')}
   return out},
  win:'¡Lo lograste! Sabes qué cuenta está activa, tienes las dos abiertas y viste que cada una tiene su propio Drive.',
  hint(){if(!has('cu','ver'))return 'Mira arriba a la derecha de la pestaña: hay una inicial. ¿Qué pasa si haces clic en ella?';
   if(!has('cu','add'))return S.app==='signin'?'Escribe el correo institucional. Usa el ficticio: docente.ejemplo@centro.edu.uy. Después, Siguiente.':'En el menú de la cuenta hay una opción para sumar otra cuenta sin cerrar la que está abierta.';
-  if(!has('cu','cmp'))return S.app!=='drive'?'Drive se abre desde el menú de aplicaciones, los nueve puntos al lado de la inicial.':'Ya viste un Drive. Cambia de cuenta desde la inicial y mira si aparecen los mismos archivos.';
+  if(!has('cu','drv'))return 'Drive se abre desde el menú de aplicaciones, los nueve puntos al lado de la inicial.';
+  if(!has('cu','cmp'))return S.app!=='drive'?'Vuelve a Drive desde el menú de aplicaciones.':'Ya viste un Drive. Cambia de cuenta desde la inicial y mira si aparecen los mismos archivos.';
   return 'Vuelve a la cuenta institucional, que es la que usas en el curso.'},
  show(){if(!has('cu','ver'))return ['#accBtn','Aquí'];
   if(!has('cu','add'))return S.app==='signin'?($('#siNext2')?['#siNext2','Siguiente','left']:(SIG.mail.includes('@')?['#siNext','Siguiente','left']:['#siMail','Escribe el correo aquí'])):($('.accm')?['#accAdd','Aquí','left']:['#accBtn','Abre el menú de la cuenta']);
-  if(!has('cu','cmp')){if(S.app!=='drive')return $('.appsp')?['#apDrive','Drive','left']:['#appsBtn','Aplicaciones'];const o=B.act==='ins'?'per':'ins';return $('.accm')?['#acc-'+o,'Cambia aquí','left']:['#accBtn','Cambia de cuenta']}
+  if(!has('cu','drv')||!has('cu','cmp')){if(S.app!=='drive')return $('.appsp')?['#apDrive','Drive','left']:['#appsBtn','Aplicaciones'];const o=B.act==='ins'?'per':'ins';return $('.accm')?['#acc-'+o,'Cambia aquí','left']:['#accBtn','Cambia de cuenta']}
   return $('.accm')?['#acc-ins','La institucional','left']:['#accBtn','Vuelve a la institucional']}};
 const CP={id:'cp',title:'Tu desafío',
  intro:`<p>En la unidad 1.4 del aula hay un enlace a la plantilla de la secuencia. Necesitas tu propia copia, con un nombre que reconozcas, y saber dónde quedó.</p>`,
