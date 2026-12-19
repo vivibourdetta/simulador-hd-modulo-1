@@ -317,6 +317,7 @@ return {done:function(k){if(!DONE.has(k)){DONE.add(k);sync()}},lms:!!api}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style id="ceibal">
+.chl .chmsg{margin:2px 0 8px 22px;padding:6px 10px;background:#fff;border:1px solid #9fd3a3;border-left:3px solid #34a853;font-size:14px;animation:chpop 1.6s ease}
 .g-hint{background:#FFF8E1;border:1px solid #F3C969;border-left:4px solid #F39219;padding:8px 10px;margin:8px 0;font-size:14px}.g-hint b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#8a5a00;margin-bottom:2px}
 .chl{list-style:none;padding:0;margin:8px 0}.chl .chc{font-size:12px;font-weight:700;color:#00756D;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
 .chl .chi{margin:4px 0;padding:4px 6px;border-left:3px solid transparent;transition:background .4s}
@@ -602,14 +603,14 @@ const _bindG=bindG;bindG=function(){_bindG();
  gBody.querySelectorAll('[data-delgray]').forEach(b=>b.onclick=()=>{D.blocks=D.blocks.filter(x=>x.type!=='gray');D.sel=[];render();toast('Listo: se borraron las indicaciones en gris.')})};
 /* ===== desafíos indagativos: meta, lista que se marca sola, devoluciones, pistas ===== */
 let CH={};
-function liSort(L,nw){const ok=L.filter(x=>x.ok),no=L.filter(x=>!x.ok);return `<li class="chc">${ok.length} de ${L.length} desafíos logrados</li>`+ok.concat(no).map(x=>`<li class="chi${x.ok?' chok':''}${nw&&nw.includes(x.k)?' chnew':''}">${x.ok?'✅':'⬜'} ${x.t}</li>`).join('')}
+function liSort(L,nw){const ok=L.filter(x=>x.ok),no=L.filter(x=>!x.ok);return `<li class="chc">${ok.length} de ${L.length} desafíos logrados</li>`+ok.concat(no).map(x=>{const n=nw&&nw[0]===x.k;return `<li class="chi${x.ok?' chok':''}${nw&&nw.includes(x.k)?' chnew':''}">${x.ok?'✅':'⬜'} ${x.t}</li>`+(n&&S.okMsg?`<li class="chmsg" aria-live="polite">${S.okMsg}</li>`:'')}).join('')}
 function chItems(c,nw){const d=CH[c.id]||new Set();return liSort(c.items.map(i=>({k:i[0],t:i[1],ok:d.has(i[0])})),nw)}
 function chStep(c){return {h:()=>`<h3>${c.title}</h3>${c.intro}<ul id="chList" class="chl">${chItems(c)}</ul><div class="g-card" id="fbBox" aria-live="polite">${c.start}</div><p><button class="g-btn alt" id="gHint">Necesito una pista</button> <button class="g-btn alt" id="gShow">Muéstrame dónde</button>${c.extra||''}</p><div class="g-hint" id="hintBox" hidden aria-live="polite"></div>`,
  enter:()=>{CH.cur=c;CH[c.id]=CH[c.id]||new Set()},
  after:()=>{$('#gHint').onclick=()=>fb(c.hint(),'hint');$('#gShow').onclick=()=>{const a=c.show();if(a)hl(...a)};if(c.after)c.after()},on:'chDone'}}
 function chHook(ev){const c=CH.cur;if(!c||!S.tour)return;const st=TOURS[S.tour].steps[S.step];if(!st||st.on!=='chDone'||CH.won===c.id)return;
- const r=c.react(ev)||{};const d=CH[c.id];const nw=(r.done||[]).filter(k=>!d.has(k));nw.forEach(k=>d.add(k));const l=$('#chList');if(l)l.innerHTML=chItems(c,nw);
- if(c.items.every(i=>d.has(i[0]))){CH.won=c.id;fb(c.win,'ok');setTimeout(()=>emit('chDone'),2400)}else if(r.msg)fb(r.msg,r.ok?'ok':'')}
+ const r=c.react(ev)||{};const d=CH[c.id];const nw=(r.done||[]).filter(k=>!d.has(k));nw.forEach(k=>d.add(k));const l=$('#chList');const inl=nw.length&&r.msg;S.okMsg=inl?r.msg:null;if(l)l.innerHTML=chItems(c,nw);S.okMsg=null;if(inl){const b=$('#fbBox');if(b)b.hidden=true;const h=$('#hintBox');if(h)h.hidden=true}
+ if(c.items.every(i=>d.has(i[0]))){CH.won=c.id;fb(c.win,'ok');setTimeout(()=>emit('chDone'),2400)}else if(r.msg&&!inl)fb(r.msg,r.ok?'ok':'')}
 function qStep(title,html,hint,show,on){return {h:()=>`<h3>${title}</h3>${html}<div class="g-card" id="fbBox" aria-live="polite">Explora la pantalla.</div><p><button class="g-btn alt" id="gHint">Necesito una pista</button> <button class="g-btn alt" id="gShow">Muéstrame dónde</button> <button class="g-btn alt" data-next>Saltar</button></p><div class="g-hint" id="hintBox" hidden aria-live="polite"></div>`,
  after:()=>{$('#gHint').onclick=()=>fb(hint(),'hint');$('#gShow').onclick=()=>hl(...show())},on}}
 const has=(id,k)=>CH[id]&&CH[id].has(k);
@@ -687,9 +688,9 @@ const TGT={t:'title',p1:'h1',p2:'h1',s1:'h2',s2:'h2',s3:'h2'},KS=['k1','k2','k3'
 const gB=k=>D.blocks.find(b=>b.id===k);
 function fmtState(){return [gB('t').type==='title',['p1','p2'].every(k=>gB(k).type==='h1'),['s1','s2','s3'].every(k=>gB(k).type==='h2'),KS.every(k=>gB(k).type==='chk')]}
 let FPREV=null;function fmtItems(){const L=['Dale al nombre del documento el estilo Título','Dale a las dos partes el estilo Encabezado 1','Dale a los tres apartados el estilo Encabezado 2','Convierte las cinco habilidades en casillas'];const st=D.blocks?fmtState():[0,0,0,0];const nw=L.map((l,i)=>i).filter(i=>st[i]&&!(FPREV||[])[i]).map(String);FPREV=st.slice();return liSort(L.map((l,i)=>({k:String(i),t:l,ok:!!st[i]})),nw)}
-function fb(t,k){if(k==='hint'){const h=$('#hintBox');if(h){h.hidden=false;h.innerHTML='<b>Pista</b>'+t;return}}if(k!=='hint'){const h=$('#hintBox');if(h)h.hidden=true}const b=$('#fbBox');if(!b)return;b.className='g-card'+(k==='ok'?' ok':'');b.innerHTML=t}
+function fb(t,k){if(k==='hint'){const h=$('#hintBox');if(h){h.hidden=false;h.innerHTML='<b>Pista</b>'+t;return}}if(k!=='hint'){const h=$('#hintBox');if(h)h.hidden=true}S.lastOk=k==='ok'?t:null;const b=$('#fbBox');if(!b)return;b.hidden=false;b.className='g-card'+(k==='ok'?' ok':'');b.innerHTML=t}
 function fmtNext(){if(gB('t').type!=='title')return ['#b-t','Empieza por aquí'];const p=['p1','p2'].find(k=>gB(k).type!=='h1');if(p)return ['#b-'+p,'Una de las partes'];const s=['s1','s2','s3'].find(k=>gB(k).type!=='h2');if(s)return ['#b-'+s,'Un apartado'];if(!KS.every(k=>gB(k).type==='chk'))return ['#b-k1','Las habilidades empiezan aquí'];return null}
-function fmtCheck(){if(S.tour!=='formato')return;const l=$('#fmtList');if(l)l.innerHTML=fmtItems();if(fmtState().every(Boolean)){fb('¡Excelente! Mira el esquema: muestra el título, las dos partes y, con sangría, los apartados de cada una.','ok');setTimeout(()=>emit('fmtDone'),1800)}}
+function fmtCheck(){if(S.tour!=='formato')return;const l=$('#fmtList');S.okMsg=S.lastOk;if(l)l.innerHTML=fmtItems();S.okMsg=null;S.lastOk=null;if(l&&l.querySelector('.chmsg')){const b=$('#fbBox');if(b)b.hidden=true}if(fmtState().every(Boolean)){fb('¡Excelente! Mira el esquema: muestra el título, las dos partes y, con sangría, los apartados de cada una.','ok');setTimeout(()=>emit('fmtDone'),1800)}}
 function fmtHook(bs,t){if(S.tour!=='formato'||D.mode!=='raw')return;const ids=bs.map(b=>b.id),one=ids[0];
  const body=ids.filter(k=>k==='x1'||k==='x2'||(KS.includes(k)&&t!=='chk'&&t!=='p'));
  let m='',ok=false;
