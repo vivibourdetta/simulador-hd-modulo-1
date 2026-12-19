@@ -522,7 +522,7 @@ const _bindG=bindG;bindG=function(){_bindG();
 const TGT={t:'title',p1:'h1',p2:'h1',s1:'h2',s2:'h2',s3:'h2'},KS=['k1','k2','k3','k4','k5'];
 const gB=k=>D.blocks.find(b=>b.id===k);
 function fmtState(){return [gB('t').type==='title',['p1','p2'].every(k=>gB(k).type==='h1'),['s1','s2','s3'].every(k=>gB(k).type==='h2'),KS.every(k=>gB(k).type==='chk')]}
-function fmtItems(){const L=['El nombre del documento es el Título','Las dos partes son Encabezado 1','Los tres apartados son Encabezado 2','Las cinco habilidades son casillas'];const st=D.blocks?fmtState():[0,0,0,0];return L.map((l,i)=>`<li style="margin:4px 0">${st[i]?'✅':'⬜'} ${l}</li>`).join('')}
+function fmtItems(){const L=['El nombre del documento tiene el estilo Título','Las dos partes tienen el estilo Encabezado 1','Los tres apartados tienen el estilo Encabezado 2','Las cinco habilidades son casillas'];const st=D.blocks?fmtState():[0,0,0,0];return L.map((l,i)=>`<li style="margin:4px 0">${st[i]?'✅':'⬜'} ${l}</li>`).join('')}
 function fb(t,k){const b=$('#fbBox');if(!b)return;b.className='g-card'+(k==='ok'?' ok':'');b.innerHTML=t}
 function fmtNext(){if(gB('t').type!=='title')return ['#b-t','Empieza por aquí'];const p=['p1','p2'].find(k=>gB(k).type!=='h1');if(p)return ['#b-'+p,'Una de las partes'];const s=['s1','s2','s3'].find(k=>gB(k).type!=='h2');if(s)return ['#b-'+s,'Un apartado'];if(!KS.every(k=>gB(k).type==='chk'))return ['#b-k1','Las habilidades empiezan aquí'];return null}
 function fmtCheck(){if(S.tour!=='formato')return;const l=$('#fmtList');if(l)l.innerHTML=fmtItems();if(fmtState().every(Boolean)){fb('¡Excelente! Mira el esquema: muestra el título, las dos partes y, con sangría, los apartados de cada una.','ok');setTimeout(()=>emit('fmtDone'),1800)}}
