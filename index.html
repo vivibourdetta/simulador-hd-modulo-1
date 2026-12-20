@@ -46,7 +46,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 /* home */
 .home{max-width:980px;margin:0 auto;padding:28px 22px 40px}
 .home h1{font-size:28px;font-weight:400;margin:0 0 6px}
-.home .lead{color:#3c4043;margin:0 0 18px;max-width:760px}
+.home .lead{color:#3c4043;margin:0 0 44px;max-width:760px}
 .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .pk{text-align:left;background:#f0f4f9;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;border:2px solid transparent}
 .pk:hover,.pk:focus-visible{border-color:#8ab4f8;background:#e8f0fe}
@@ -440,7 +440,7 @@ const cc=t=>`<span class="g-copy">${esc(t)}</span><button class="g-btn" data-cop
 const fill=(id,v,label='Escribir por mí')=>`<button class="g-btn alt" data-fill="${id}" data-v="${esc(v)}">${label}</button>`;
 $('#gHome').onclick=guideHome;
 const ONB=[['.banner','Esto es un simulador: imita las pantallas del navegador, Drive y Documentos, pero no se conecta con ninguna cuenta. Las cuentas y los datos son ficticios.','bottom'],
-['.pick','Aquí eliges qué practicar. Son cuatro recorridos cortos. Si ya sabes hacer algo, puedes saltear ese recorrido.','bottom'],
+['.pick','Aquí eliges qué practicar. Son cuatro recorridos cortos. Si ya sabes hacer algunas cosas, saltea esos recorridos, pero no dejes de hacer Completa tu primera versión.','bottom'],
 ['#guide','Cada recorrido es un desafío. La guía te muestra la meta, te da devoluciones según lo que pruebas y, si te trabas, una pista.','left'],
 ['.pick .pk','Si pides "Muéstrame dónde", un cartel amarillo como este te señala el lugar.','bottom','demo'],
 [null,'Cada recorrido termina con una propuesta para hacerlo en tu navegador, con tu cuenta. No escribas datos personales en el simulador.']];
@@ -589,7 +589,7 @@ function dFill(ids,src){const k=ids.find(k=>!((src==='cells'?D.cells:D.vals)[k]|
 const PLA='https://docs.google.com/document/d/109RjQbWw-otMJA1gzw-eXwH5itysyMmRjX2bJI51i7U/copy';
 const SEG='<p><button class="g-btn" id="gNext" data-next>Seguir</button></p>';
 const FIN='<p><button class="g-btn" data-fin>Volver a los recorridos</button></p>';
-APPS.home={h:()=>`<div class="home"><h1>Simulador del Módulo 1</h1><p class="lead">Encuadre, contexto y punto de partida. Practica los primeros pasos con tu cuenta, Drive y Documentos antes de hacerlo en tu navegador. Si ya sabes hacer algo, saltea ese recorrido.</p>
+APPS.home={h:()=>`<div class="home"><h1>Simulador del Módulo 1</h1><p class="lead">Encuadre, contexto y punto de partida. Practica los primeros pasos con tu cuenta, Drive y Documentos antes de hacerlo en tu navegador. Si ya sabes hacer algunas cosas, saltea esos recorridos, pero no dejes de hacer Completa tu primera versión. Terminar el simulador no es empezar tu secuencia: después la escribes en tu copia de la plantilla.</p>
 <div class="pick">
 <button class="pk" data-t="cuenta"><em>1.4 - 6 min</em><b>Entra con tu cuenta institucional</b><span>Agrega la cuenta institucional en el navegador, cambia de cuenta y abre Drive con la cuenta correcta.</span></button>
 <button class="pk" data-t="copia"><em>1.4 - 5 min</em><b>Tu copia de la plantilla</b><span>Abre el enlace, haz la copia, cámbiale el nombre y mira dónde quedó guardada.</span></button>
