@@ -474,7 +474,7 @@ cal:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" s
 meet:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><rect x="2" y="6" width="13" height="12" rx="2" fill="#00897b"/><path d="M15 10l6-4v12l-6-4z" fill="#34a853"/></svg>`,
 acc:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="11" fill="#e8eaed"/><circle cx="12" cy="9" r="4" fill="#5f6368"/><path d="M5 19c1.5-3.5 4-5 7-5s5.5 1.5 7 5" fill="#5f6368"/></svg>`};
 
-const AC={per:{n:'Cuenta personal',e:'nombre.apellido@gmail.com',i:'P',c:'#8e24aa'},ins:{n:'Cuenta institucional',e:'docente.ejemplo@centro.edu.uy',i:'I',c:'#0b8043'}};
+const AC={per:{n:'Cuenta personal',e:'nombre.apellido@gmail.com',i:'P',c:'#8e24aa'},ins:{n:'Cuenta institucional',e:'nombre.apellido@docente.ceibal.edu.uy',i:'I',c:'#0b8043'}};
 let B={added:false,act:'per',prof:false},D={},SIG={st:'mail',mail:''};
 const ini=(k,cl='')=>`<span class="ini ${cl}" style="background:${AC[k].c}" aria-hidden="true">${AC[k].i}</span>`;
 const accBtn=()=>`<button class="ibtn" id="accBtn" data-menu aria-label="Cuenta de Google: ${AC[B.act].n}" aria-haspopup="menu">${ini(B.act)}</button>`;
@@ -638,7 +638,7 @@ const CU={id:'cu',title:'Tu desafío',
   return out},
  win:'¡Lo lograste! Sabes qué cuenta está activa, tienes las dos abiertas y viste que cada una tiene su propio Drive.',
  hint(){if(!has('cu','ver'))return 'Mira arriba a la derecha de la pestaña: hay una inicial. ¿Qué pasa si haces clic en ella?';
-  if(!has('cu','add'))return S.app==='signin'?'Escribe el correo institucional. Usa el ficticio: docente.ejemplo@centro.edu.uy. Después, Siguiente.':'En el menú de la cuenta hay una opción para sumar otra cuenta sin cerrar la que está abierta.';
+  if(!has('cu','add'))return S.app==='signin'?'Escribe el correo institucional. Usa el ficticio: nombre.apellido@docente.ceibal.edu.uy. Después, Siguiente.':'En el menú de la cuenta hay una opción para sumar otra cuenta sin cerrar la que está abierta.';
   if(!has('cu','drv'))return 'Drive se abre desde el menú de aplicaciones, los nueve puntos al lado de la inicial.';
   if(!has('cu','cmp'))return S.app!=='drive'?'Vuelve a Drive desde el menú de aplicaciones.':'Ya viste un Drive. Cambia de cuenta desde la inicial y mira si aparecen los mismos archivos.';
   return 'Vuelve a la cuenta institucional, que es la que usas en el curso.'},
